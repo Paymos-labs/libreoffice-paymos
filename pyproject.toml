@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paymos-libreoffice"
+version = "1.0.0"
+description = "Official Paymos Crypto Payments extension for LibreOffice Calc and Writer (.oxt)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Paymos Labs", email = "support@paymos.io" }]
+requires-python = ">=3.8"
+dependencies = []
+
+[project.urls]
+Homepage = "https://paymos.io/docs/overview"
+Repository = "https://github.com/Paymos-labs/libreoffice-paymos"
+Issues = "https://github.com/Paymos-labs/libreoffice-paymos/issues"
+
+[tool.pytest.ini_options]
+pythonpath = ["pythonpath", "."]
+testpaths = ["tests"]
+addopts = "-ra"

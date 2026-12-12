@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<description xmlns="http://openoffice.org/extensions/description/2006"
+             xmlns:d="http://openoffice.org/extensions/description/2006"
+             xmlns:l="http://libreoffice.org/extensions/description/2011"
+             xmlns:xlink="http://www.w3.org/1999/xlink">
+  <identifier value="io.paymos.libreoffice"/>
+  <version value="1.0.0"/>
+  <platform value="all"/>
+  <dependencies>
+    <l:LibreOffice-minimal-version value="7.4" d:name="LibreOffice 7.4"/>
+  </dependencies>
+  <registration>
+    <simple-license accept-by="user" default-license-id="en" suppress-on-update="true">
+      <license-text xlink:href="registration/LICENSE" lang="en" license-id="en"/>
+    </simple-license>
+  </registration>
+  <publisher>
+    <name xlink:href="https://paymos.io" lang="en">Paymos Labs</name>
+  </publisher>
+  <display-name>
+    <name lang="en">Paymos Crypto Payments for Calc &amp; Writer</name>
+  </display-name>
+  <extension-description>
+    <src xlink:href="description/desc_en.txt" lang="en"/>
+  </extension-description>
+  <icon>
+    <default xlink:href="icons/paymos-42.png"/>
+  </icon>
+</description>

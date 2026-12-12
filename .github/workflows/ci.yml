@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install test runner
+        run: python -m pip install --upgrade pip pytest
+
+      - name: Validate XML extension metadata
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          for xml_path in [
+              Path("oxt/META-INF/manifest.xml"),
+              Path("oxt/description.xml"),
+              Path("oxt/Addons.xcu"),
+              Path("oxt/ProtocolHandler.xcu"),
+          ]:
+              ET.parse(xml_path)
+              print(f"XML OK: {xml_path}")
+          PY
+
+      - name: Run pytest suite
+        run: pytest -v
+
+      - name: Build and verify deterministic .oxt package
+        run: |
+          python scripts/build_oxt.py
+          python scripts/build_oxt.py --check
